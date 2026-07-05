@@ -1,0 +1,5 @@
+services:
+  - type: web
+    name: student-placement-predictor
+    runtime: docker
+    plan: free

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Evaluate student campus placement probability based on academic, technical, and communication metrics using machine learning.">
+    <title>Student Placement Predictor</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Header -->
+            <div class="card-header">
+                <h2>🎓 Student Placement Predictor</h2>
+            </div>
+            
+            <!-- Prediction Form -->
+            <form id="prediction-form">
+                <!-- Cumulative GPA -->
+                <div class="form-group">
+                    <label for="cgpa">Cumulative GPA (Max 10.0)</label>
+                    <input type="number" id="cgpa" name="cgpa" step="0.01" min="0" max="10" placeholder="e.g. 8.45" required>
+                </div>
+                
+                <!-- Communication Skills -->
+                <div class="form-group">
+                    <label for="communication_skills">Communication Skills (0 - 10)</label>
+                    <input type="number" id="communication_skills" name="communication_skills" step="0.1" min="0" max="10" placeholder="e.g. 7.5" required>
+                </div>
+                
+                <!-- Resume Rating -->
+                <div class="form-group">
+                    <label for="resume_rating">Resume Rating (0 - 10)</label>
+                    <input type="number" id="resume_rating" name="resume_rating" step="0.1" min="0" max="10" placeholder="e.g. 8.0" required>
+                </div>
+                
+                <!-- Coding Score -->
+                <div class="form-group">
+                    <label for="coding_score">Coding Score (0 - 10)</label>
+                    <input type="number" id="coding_score" name="coding_score" step="0.1" min="0" max="10" placeholder="e.g. 9.2" required>
+                </div>
+                
+                <!-- Placement Attendance -->
+                <div class="form-group">
+                    <label for="placement_attendance">Placement Attendance (%)</label>
+                    <input type="number" id="placement_attendance" name="placement_attendance" step="0.1" min="0" max="100" placeholder="e.g. 85.0" required>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" id="submit-btn">Predict Status</button>
+            </form>
+            
+            <!-- Result Alert Container -->
+            <div id="result-container" class="result-container hidden">
+                <div id="result-text" class="result-text"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
